@@ -8,7 +8,8 @@
   ];
 
   services.blucast.enable = true;
-  services.sc0710-audio.enable = true;
+  # Keep disabled with the SC0710 driver; restore alongside hardware.sc0710.enable.
+  services.sc0710-audio.enable = false;
 
   home.sessionVariables = {
     STEAMLIBRARY = "/mnt/juegos-ssd/SteamLibrary";
