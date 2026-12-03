@@ -1,0 +1,77 @@
+{
+  "workbench.sideBar.location": "right",
+  "eslint.codeActionsOnSave.rules": null,
+  "editor.minimap.enabled": false,
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "editor.linkedEditing": true,
+  "workbench.iconTheme": "gruvbox-material-icon-theme",
+  "reactSnippets.settings.importReactOnTop": false,
+  "editor.formatOnSave": true,
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "workbench.startupEditor": "none",
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "prettier.tabWidth": 4,
+  "prettier.useTabs": true,
+  "eslint.rules.customizations": [],
+  "eslint.validate": [],
+  "eslint.probe": [
+    "astro",
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "html",
+    "mdx",
+    "vue",
+    "markdown",
+    "json",
+    "jsonc",
+    "jest"
+  ],
+  "prettier.singleAttributePerLine": true,
+  "git.autofetch": true,
+  "jest.runMode": null,
+  "liveServer.settings.AdvanceCustomBrowserCmdLine": "",
+  "liveServer.settings.host": "localhost",
+  "liveServer.settings.port": 0,
+  "liveServer.settings.donotVerifyTags": true,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "editor.stickyScroll.enabled": false,
+  "security.allowedUNCHosts": [
+    "lenovo-juanma"
+  ],
+  "mssql.enableQueryHistoryCapture": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "workbench.colorTheme": "Dark Green",
+  "workbench.externalBrowser": "zen-beta.desktop",
+  "dart.devToolsBrowser": "default",
+  "editor.formatOnPaste": true,
+  "csv.enabled": true,
+  "mcpServers": {},
+  "files.watcherExclude": {
+    ".git/objects/**": false,
+    ".git/subtree-cache/**": false,
+    ".hg/store/**": false,
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.pnpm/**": true,
+    "**/dist/**": true,
+    "**/node_modules/*/**": true,
+    "*/.git/objects/**": false,
+    "*/.git/subtree-cache/**": false,
+    "*/.hg/store/**": false
+  },
+  "material-code.primaryColor": "#527A38",
+  "terminal.external.linuxExec": "kitty -d \"\" 2>&1 || true",
+  "opencodego.commitLanguage": "English",
+  "github.copilot.chat.commitMessageGeneration.instructions": [],
+  "opencodego.commitMessagePrompt": "Instructions: Generate Git Commit Messages  Act as an experienced software engineer. Analyze the current Git changes and generate a commit message following the Conventional Commits specification.  Required format:  <type>(<scope>): <short description>",
+  "window.density.layout": "compact"
+}

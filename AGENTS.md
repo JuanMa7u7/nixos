@@ -24,7 +24,7 @@ Important paths:
 | `rebuild-*.sh`, `common-rebuild-commands.sh` | Host-specific switch scripts and their shared Hyprland reload helper. |
 | `docs/ARCHITECTURE.md` | Detailed module graph, host differences, packaging patterns, and operational risks. |
 
-The actively deployed trees in `common/hm/confs/` are `zen/`, `btop/`, `fastfetch/`, and `opencode/`, as declared by `common/hm/confs/default.nix`. `starship.toml` is retained as the source for an intentionally disabled module. The nested `common/hm/confs/opencode/AGENTS.md` is deployed as OpenCode configuration; it is not the repository's architecture guide.
+The actively deployed trees in `common/hm/confs/` are `zen/`, `btop/`, `fastfetch/`, and `opencode/`, as declared by `common/hm/confs/default.nix`. `starship.toml` is retained as the source for an intentionally disabled module. `common/hm/confs/vscode/settings.json` is not a `home.file` tree: it is the tracked input for `programs.vscode.profiles.default.userSettings` in `common/hm/programs/vscode.nix`, merged mutably into `~/.config/Code/User/settings.json`. It must stay free of secrets and machine-specific values. The nested `common/hm/confs/opencode/AGENTS.md` is deployed as OpenCode configuration; it is not the repository's architecture guide.
 
 ## Mandatory agent workflow
 

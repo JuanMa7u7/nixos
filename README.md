@@ -11,6 +11,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the module graph and host-specific 
 - Home Manager package groups and application modules, including pinned AppImage wrappers and local Nix derivations.
 - Illogical Impulse / Hyprland customization with shared and per-host Lua fragments.
 - Kitty settings managed through Home Manager, including a generated quickshell theme include.
+- Shared VS Code settings managed declaratively through Home Manager (`common/hm/confs/vscode/settings.json`), with extensions, keybindings, and snippets handled by VS Code Settings Sync.
 - Host-specific rebuild scripts, ThinkPad monitor helpers, and `mamalona` Windows VM tooling.
 - Mamalona native-Linux Instant Replay via GPU Screen Recorder (`SUPER + ALT + F10` saves the last minute).
 - A homelab-only server stack declaring AdGuard Home and Vaultwarden OCI containers.
@@ -37,7 +38,7 @@ All three outputs evaluate as NixOS configurations, but the homelab hardware has
 │   │   ├── programs/                # App modules, wrappers, Kitty, shell and editors
 │   │   ├── packages/                # Categorized standard Nix packages
 │   │   ├── services/                # User services (keyring, BluCast, sc0710 audio)
-│   │   ├── confs/                   # Deployed Zen, btop, fastfetch and OpenCode configs
+│   │   ├── confs/                   # Deployed Zen, btop, fastfetch, OpenCode and VS Code configs
 │   │   ├── variables.lua, appearance.lua
 │   │   └── scripts/record.sh        # Repo-owned screen-recording helper
 │   └── server/                      # Homelab-only headless/network/container modules

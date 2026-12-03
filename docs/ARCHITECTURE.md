@@ -98,6 +98,21 @@ Other desktop integrations include system-level Hyprland portals and greetd, sha
 
 The keyring setup is split across `common/system/keyring.nix` and `common/hm/services/keyring.nix`. The HM user service creates an empty, passwordless default collection only when no collection exists; an existing collection, including a locked one, is left untouched. This addresses the current greetd/PAM session behavior for applications using Secret Service.
 
+### Editor configuration (VS Code)
+
+VS Code is enabled by `common/hm/programs/vscode.nix`. Its preferences are split between two owners:
+
+| Concern | Owner | Where |
+|---|---|---|
+| Base settings (all non-sensitive preferences) | Home Manager, applied as a **mutable merge** | `common/hm/confs/vscode/settings.json`, referenced by `programs.vscode.profiles.default.userSettings` |
+| Extensions, keybindings, snippets, tasks, MCP, language models | VS Code's **built-in Settings Sync** (manual sign-in) | `~/.vscode/extensions/`, `~/.config/Code/User/` |
+
+`profiles.default.mutableUserSettings = true` means Home Manager does not create a managed symlink or backup for `settings.json`. On each activation it merges the declared keys into the real file (declared keys win, recursively), so any other key you change in the UI is preserved. Keybindings, snippets, and tasks are deliberately not declared because they are empty and owned by Settings Sync.
+
+Deliberately excluded from `common/hm/confs/vscode/settings.json`: `mssql.connections` and `mssql.connectionGroups` (production DB connection profiles; the repository is public) and `dart.flutterSdkPath` (stale absolute path to a directory that does not exist; Flutter comes from nixpkgs). These remain in the local `settings.json` because the mutable merge preserves undeclared keys. Settings Sync's own behavior is unchanged: it still syncs whatever the account contains.
+
+The existing `Agents` VSCode profile (`~/.config/Code/User/profiles/builtin/agents`) inherits settings, keybindings, snippets, tasks, MCP, and extensions from the default profile, so it is covered by this configuration without being declared. Home Manager is not applied to `homelab`, so this editor configuration is desktop-host only.
+
 ## Package and application management
 
 ### Standard Nix packages

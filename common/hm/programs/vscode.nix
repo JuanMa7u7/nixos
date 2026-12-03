@@ -25,5 +25,15 @@ let
       commandLineArgs = "--system-font-family='DejaVu Sans'";
     };
     # package = insiders.fhs;
+
+    # Shared base settings for every desktop host. `mutableUserSettings`
+    # merges the declared keys into the real settings.json on each activation
+    # (declared keys win, everything else stays editable in the UI).
+    # Extensions, keybindings, snippets, and tasks are NOT managed here: they
+    # are owned by VS Code's built-in Settings Sync. See docs/ARCHITECTURE.md.
+    profiles.default = {
+      mutableUserSettings = true;
+      userSettings = ../confs/vscode/settings.json;
+    };
   };
 }
