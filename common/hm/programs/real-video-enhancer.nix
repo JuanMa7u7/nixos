@@ -39,7 +39,9 @@ let
   ];
 
   launcher = pkgs.writeShellScriptBin "real-video-enhancer" ''
-    export LD_LIBRARY_PATH="${src}/lib:${libPath}:$LD_LIBRARY_PATH"
+    # /run/opengl-driver/lib provides libcuda.so.1 so the PyTorch backend can
+    # initialize CUDA; the backend inherits this environment from the frontend.
+    export LD_LIBRARY_PATH="${src}/lib:${libPath}:/run/opengl-driver/lib:$LD_LIBRARY_PATH"
     export QT_QPA_PLATFORM=xcb
     exec "${realBin}" "$@"
   '';

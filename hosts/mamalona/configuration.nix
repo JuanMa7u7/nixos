@@ -130,8 +130,9 @@
     options v4l2loopback devices=1 video_nr=10 card_label="BluCast Virtual Camera" exclusive_caps=1 max_buffers=2 max_openers=10
   '';
 
-  # Elgato 4K60 Pro capture card driver (sc0710)
-  hardware.sc0710.enable = true;
+  # Temporarily disabled: the current sc0710 package omits sc0710.ko.cer,
+  # which the kernel module closure expects. Re-enable after the package is fixed.
+  hardware.sc0710.enable = false;
 
   # Reglas de Udev unificadas en un solo bloque de texto plano de Nix
   services.udev.extraRules = ''

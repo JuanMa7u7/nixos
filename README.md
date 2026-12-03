@@ -21,7 +21,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the module graph and host-specific 
 | Host | Flake target and entry point | Hardware / platform | Configuration notes |
 |---|---|---|---|
 | `thinkpad-l15` | `.#nixosConfigurations.thinkpad-l15`; `hosts/thinkpad-l15/configuration.nix` | `x86_64-linux`, AMD CPU platform, NVMe/EFI hardware configuration | Removable EFI GRUB, zram and earlyoom, light Steam profile, internal/external monitor helpers. Home Manager configures the laptop's `eDP-1` monitor. |
-| `mamalona` | `.#nixosConfigurations.mamalona`; `hosts/mamalona/configuration.nix` | `x86_64-linux`, AMD CPU, NVIDIA graphics, sc0710 capture-card module | systemd-boot, gaming, libvirt, and a Windows single-GPU VFIO specialisation; host-local storage and multi-monitor settings. The config comments identify the GPU as an RTX 4080 Super. |
+| `mamalona` | `.#nixosConfigurations.mamalona`; `hosts/mamalona/configuration.nix` | `x86_64-linux`, AMD CPU, NVIDIA graphics; sc0710 driver/audio integration temporarily disabled | systemd-boot, gaming, libvirt, and a Windows single-GPU VFIO specialisation; host-local storage and multi-monitor settings. The config comments identify the GPU as an RTX 4080 Super. |
 | `homelab` | `.#nixosConfigurations.homelab`; `hosts/homelab/configuration.nix` | `x86_64-linux`; **template only**, planned small-form-factor server hardware has not been purchased | No Home Manager; adds `common/server/` for networking, SSH, and container services. Hardware, disk/boot assumptions, and SSH key are not deployment-ready. |
 
 All three outputs evaluate as NixOS configurations, but the homelab hardware has not been verified or deployed. A successful evaluation is not evidence of hardware readiness.
