@@ -8,3 +8,47 @@ diff --git a/home-modules/packages.nix b/home-modules/packages.nix
        # Core utilities
 +      kde-material-you-colors
        cava
+
+diff --git a/home-modules/dotfiles.nix b/home-modules/dotfiles.nix
+--- a/home-modules/dotfiles.nix
++++ b/home-modules/dotfiles.nix
+@@ -127,6 +127,12 @@
+ 
+         # Remove existing file/directory if it exists
+         if [ -e "$targetItem" ] || [ -L "$targetItem" ]; then
++          # cp -r from the nix store copies its 0555/0444 modes, and the
++          # chmod -R u+w below only runs if cp -r finishes. A run killed in
++          # between leaves the tree read-only, rm -rf then fails, and under
++          # `set -e` that aborts the whole activation -- silently skipping
++          # every later hook. Restore write access before removing.
++          $DRY_RUN_CMD chmod -R u+w "$targetItem" 2>/dev/null || true
+           $DRY_RUN_CMD rm -rf "$targetItem"
+         fi
+ 
+@@ -170,6 +176,8 @@
+ 
+             # Remove existing file/directory if it exists
+             if [ -e "$targetItem" ] || [ -L "$targetItem" ]; then
++              # Same read-only leftover hazard as the ~/.config loop above.
++              $DRY_RUN_CMD chmod -R u+w "$targetItem" 2>/dev/null || true
+               $DRY_RUN_CMD rm -rf "$targetItem"
+             fi
+ 
+@@ -202,6 +210,8 @@
+ 
+         # Remove existing OneUI theme directory
+         if [ -e "$targetLocalShare/icons/$theme" ] || [ -L "$targetLocalShare/icons/$theme" ]; then
++          # Same read-only leftover hazard as the copy loops above.
++          $DRY_RUN_CMD chmod -R u+w "$targetLocalShare/icons/$theme" 2>/dev/null || true
+           $DRY_RUN_CMD rm -rf "$targetLocalShare/icons/$theme"
+         fi
+ 
+@@ -228,6 +238,8 @@
+ 
+         # Always copy from source (removing symlink or directory if exists)
+         if [ -e "$papirus_local" ] || [ -L "$papirus_local" ]; then
++          # Same read-only leftover hazard as the copy loops above.
++          $DRY_RUN_CMD chmod -R u+w "$papirus_local" 2>/dev/null || true
+           $DRY_RUN_CMD rm -rf "$papirus_local"
+         fi
+ 
