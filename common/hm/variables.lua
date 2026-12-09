@@ -14,7 +14,7 @@ terminal = "kitty -1"
 -- list AND the only one with shipped theme integration: dolphinrc +
 -- kdeglobals + kde-material-you-colors recolor it with every wallpaper).
 -- Installed via common/hm/packages/applications.nix.
-fileManager = "dolphin"
+fileManager = "atlas"
 -- SUPER+W: end-4's default order prefers google-chrome-stable, which is
 -- installed, so it would win over zen. Pin zen explicitly (binary is zen-beta).
 browser = "zen-beta"
