@@ -20,6 +20,41 @@ let
     </svg>
   '';
 
+  # Extracts the preview PNG that slicers embed in 3MF archives. The priority
+  # list was verified against ~130 real files in ~/Downloads (Metadata/thumbnail.png,
+  # Auxiliaries/.thumbnails/*, Metadata/plate_1.png). Exits non-zero when no
+  # PNG preview exists, so Atlas falls back to the file-type glyph.
+  thumb3mf = pkgs.writeShellScriptBin "atlas-3mf-thumb" ''
+    set -u
+    input="''${1:?input required}"
+    output="''${2:?output required}"
+    unzip="${pkgs.unzip}/bin/unzip"
+    names=$("$unzip" -Z1 "$input" 2>/dev/null) || exit 1
+    [ -n "$names" ] || exit 1
+    for entry in \
+      "Metadata/thumbnail.png" \
+      "Auxiliaries/.thumbnails/thumbnail_middle.png" \
+      "Auxiliaries/.thumbnails/thumbnail_3mf.png" \
+      "Auxiliaries/.thumbnails/thumbnail_small.png" \
+      "Metadata/plate_1.png" \
+      "Metadata/plate_1_small.png" \
+      "Metadata/top_1.png"
+    do
+      if printf '%s\n' "$names" | grep -Fxq "$entry"; then
+        tmp=$(mktemp)
+        if "$unzip" -p "$input" "$entry" >"$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+          magic=$(head -c4 "$tmp" | od -An -tx1 | tr -d ' \n')
+          if [ "$magic" = "89504e47" ]; then
+            mv "$tmp" "$output"
+            exit 0
+          fi
+        fi
+        rm -f "$tmp"
+      fi
+    done
+    exit 1
+  '';
+
   atlas = pkgs.appimageTools.wrapType2 {
     inherit pname version src;
 
@@ -47,7 +82,29 @@ let
   };
 in
 {
-  home.packages = [ atlas ];
+  home.packages = [
+    atlas
+    thumb3mf
+  ];
+
+  # Local declarative extension: Atlas picks up thumbnail commands whose
+  # `requires` binaries are on PATH and caches the PNG as the grid thumbnail.
+  xdg.dataFile."atlas/extensions/atlas-3mf-thumbs/extension.toml".text = ''
+    id = "atlas-3mf-thumbs"
+    name = "3MF Thumbnails"
+    version = "0.1.0"
+    author = "juan_ma7u7"
+    description = "Grid thumbnails for 3MF files using the preview embedded by slicers"
+    kind = "declarative"
+
+    [[commands]]
+    id = "thumb-3mf"
+    title = "3MF thumbnail"
+    thumbnail = true
+    requires = ["atlas-3mf-thumb"]
+    run = "atlas-3mf-thumb {input} {output}"
+    accepts = { extensions = ["3mf"] }
+  '';
 
   xdg.desktopEntries.atlas = {
     name = "Atlas";
