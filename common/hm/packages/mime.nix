@@ -30,6 +30,8 @@
       "image/svg+xml" = [ "org.gnome.gthumb.desktop" ];
       
       "application/javascript" = "code.desktop";
+      # Real content type of .js files (shared-mime-info).
+      "text/javascript" = "code.desktop";
       "application/json" = "code.desktop";
       "application/x-shellscript" = "code.desktop";
       "application/xml" = "code.desktop";
@@ -126,11 +128,17 @@
 
       "application/gcode" = "com.orcaslicer.OrcaSlicer.desktop";
       "application/x-gcode" = "com.orcaslicer.OrcaSlicer.desktop";
+      # Real content type of .gcode files (shared-mime-info); without this the
+      # xdg-open fallback picks Cura instead of OrcaSlicer.
+      "text/x.gcode" = "com.orcaslicer.OrcaSlicer.desktop";
       "model/stl" = "com.orcaslicer.OrcaSlicer.desktop";
       "application/sla" = "com.orcaslicer.OrcaSlicer.desktop";
       "application/vnd.ms-3mfdocument" = "com.orcaslicer.OrcaSlicer.desktop";
       "application/3mf" = "com.orcaslicer.OrcaSlicer.desktop";
       "application/x-3mf" = "com.orcaslicer.OrcaSlicer.desktop";
+      # Real content type of .3mf files (shared-mime-info); without this entry
+      # xdg-open finds no default and falls back to launching a browser.
+      "model/3mf" = "com.orcaslicer.OrcaSlicer.desktop";
 
       "application/x-appimage" = "appimage-run.desktop";
       "application/vnd.appimage" = "appimage-run.desktop";
