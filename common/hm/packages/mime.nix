@@ -33,7 +33,7 @@
       "application/json" = "code.desktop";
       "application/x-shellscript" = "code.desktop";
       "application/xml" = "code.desktop";
-      "inode/directory" = "org.kde.dolphin.desktop";
+      "inode/directory" = "atlas.desktop";
       "text/css" = "code.desktop";
       "text/markdown" = "code.desktop";
       "text/plain" = "code.desktop";
@@ -44,7 +44,7 @@
       "text/x-python" = "code.desktop";
       "text/x-typescript" = "code.desktop";
       "x-scheme-handler/about" = "org.kde.dolphin.desktop";
-      "x-scheme-handler/file" = "org.kde.dolphin.desktop";
+      "x-scheme-handler/file" = "atlas.desktop";
 
       "video/mp4" = "io.github.mpc_qt.mpc-qt.desktop";
       "video/x-matroska" = "io.github.mpc_qt.mpc-qt.desktop";

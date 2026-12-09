@@ -28,5 +28,6 @@
     ./piik.nix
     ./owly.nix
     ./zapfast.nix
+    ./atlas.nix
   ];
 }
