@@ -71,6 +71,13 @@
     open = true;
 
     nvidiaSettings = true;
+
+    # Newest branch available in the pinned nixpkgs, resolved from
+    # config.boot.kernelPackages.nvidiaPackages. With the current flake pin:
+    #   latest   -> 615.78.08 (NVIDIA new-feature branch)
+    #   stable   -> 595.112.07 (production branch, kernelPackages default)
+    # Requires open kernel modules (already set above) for >= 560.
+    branch = "latest";
   };
 
   # Evita el assert de PRIME: en desktop no lo uses
