@@ -17,6 +17,27 @@
     };
   };
 
+  # Swap: compressed zram for the common case plus a 32 GB file swap on the
+  # root ext4 volume as backing. `size` is in MiB; the mkswap-* activation
+  # service creates /var/lib/swapfile on the first switch (one-time ~32 GB
+  # write on /).
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 32 * 1024; # 32 GB
+    }
+  ];
+
+  # Keep systemd-oomd away from user slices so it cannot kill desktop/VM
+  # processes under memory pressure (already the upstream default; pinned
+  # explicitly here).
+  systemd.oomd.enableUserSlices = false;
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
