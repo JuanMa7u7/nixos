@@ -26,6 +26,7 @@ let
     inputs.trinity-launcher.packages.${pkgs.system}.default
     lsfg-vk
     lsfg-vk-ui
+    umu-launcher
   ];
   edgePkgs = with pkgs-edge; [
   ];
