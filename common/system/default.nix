@@ -9,7 +9,6 @@
     ./plymouth.nix
     ./keyring.nix
     ./owly.nix
-    ./usb-automount.nix
   ];
 
   # Prevent /boot from filling up again (see thinkpad-l15 2026-09-30: 511M
