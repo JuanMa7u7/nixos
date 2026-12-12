@@ -2,11 +2,11 @@
 
 let
   pname = "zapfast";
-  version = "0.21.3";
+  version = "0.22.0";
 
   src = pkgs.fetchurl {
     url = "https://github.com/crmne/zapfast/releases/download/v${version}/zapfast-${version}-x86_64.AppImage";
-    hash = "sha256:8cade319ceed9f1a932fb42e51488aa3840bf12e994e8514e51c9eaddc0a5759";
+    hash = "sha256-zmqR8o4xGg0Np+Sbji0QqIPvjK70RsAA+sHGF+TQPXk=";
   };
 
   icon = pkgs.fetchurl {
