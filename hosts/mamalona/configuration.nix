@@ -60,6 +60,17 @@
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
 
+  # Sunshine game-streaming host for Moonlight. openFirewall derives the
+  # openings from the base port (TCP 47984/47989/47990/48010, UDP
+  # 47998/47999/48000/48002/48010) and enables Avahi, whose own firewall
+  # default adds UDP 5353 so Moonlight can discover this host over mDNS.
+  # The module also loads uinput for virtual gamepads. capSysAdmin stays at
+  # its default (false) — only enable it if DRM/KMS capture is needed.
+  services.sunshine = {
+    enable = true;
+    openFirewall = true;
+  };
+
   services.xserver.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   services.displayManager.sddm.wayland.enable = lib.mkForce false;
