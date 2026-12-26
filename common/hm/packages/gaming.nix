@@ -27,6 +27,7 @@ let
     lsfg-vk
     lsfg-vk-ui
     umu-launcher
+    moonlight-qt
   ];
   edgePkgs = with pkgs-edge; [
   ];
