@@ -43,5 +43,9 @@ in
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    # Keep the legacy (`home.stateVersion < 26.05`) default explicitly, so
+    # XDG_* session variables keep being set and Home Manager stops warning
+    # about the new default. Drop this only to adopt the new `false` default.
+    setSessionVariables = true;
   };
 }

@@ -23,7 +23,7 @@ let
     # pcsx2  # temporarily disabled - FFmpeg API build failure
     # rpcs3  # temporarily disabled - FFmpeg API build failure
     # shadps4
-    inputs.trinity-launcher.packages.${pkgs.system}.default
+    inputs.trinity-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
     lsfg-vk
     lsfg-vk-ui
     umu-launcher

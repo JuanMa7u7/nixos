@@ -16,15 +16,15 @@ let
     pkgs.dbus
     pkgs.libxkbcommon
     pkgs.libxkbcommon.out
-    pkgs.xorg.libX11
-    pkgs.xorg.libXrandr
-    pkgs.xorg.libXcursor
-    pkgs.xorg.libXfixes
-    pkgs.xorg.xcbutilimage
-    pkgs.xorg.xcbutilkeysyms
-    pkgs.xorg.xcbutilrenderutil
-    pkgs.xorg.xcbutilwm
-    pkgs.xorg.xcbutilcursor
+    pkgs.libx11
+    pkgs.libxrandr
+    pkgs.libxcursor
+    pkgs.libxfixes
+    pkgs.libxcb-image
+    pkgs.libxcb-keysyms
+    pkgs.libxcb-render-util
+    pkgs.libxcb-wm
+    pkgs.libxcb-cursor
     pkgs.libGL
     pkgs.mesa
     # libvulkan.so.1 for the NCNN (Vulkan) backend; NixOS does not place the

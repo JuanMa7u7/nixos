@@ -3,11 +3,19 @@ diff --git a/home-modules/packages.nix b/home-modules/packages.nix
 +++ b/home-modules/packages.nix
 @@ -15 +14,0 @@
 -    ps."kde-material-you-colors"
-@@ -43,2 +42,3 @@
+@@ -46,3 +45,4 @@
      home.packages = with pkgs; [
        # Core utilities
 +      kde-material-you-colors
        cava
+@@ -82,6 +82,6 @@
+       ydotool
+       glib
+-      swww
++      awww
+       translate-shell
+       hyprpicker
+       imagemagick
 
 diff --git a/home-modules/dotfiles.nix b/home-modules/dotfiles.nix
 --- a/home-modules/dotfiles.nix

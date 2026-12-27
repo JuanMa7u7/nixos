@@ -113,11 +113,11 @@
       extraPkgs = pkgs: with pkgs; [
         vulkan-loader
         libglvnd
-        xorg.libX11
-        xorg.libXext
-        xorg.libXrandr
-        xorg.libXcursor
-        xorg.libXi
+        libx11
+        libxext
+        libxrandr
+        libxcursor
+        libxi
         wayland
       ];
     };

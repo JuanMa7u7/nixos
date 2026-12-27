@@ -22,10 +22,10 @@ let
     libPath = lib.makeLibraryPath [
       pkgs.libglvnd
       pkgs.libxkbcommon
-      pkgs.xorg.libX11
-      pkgs.xorg.libXrandr
-      pkgs.xorg.libXcursor
-      pkgs.xorg.libXfixes
+      pkgs.libx11
+      pkgs.libxrandr
+      pkgs.libxcursor
+      pkgs.libxfixes
       pkgs.libGL
       pkgs.fontconfig
       pkgs.freetype
