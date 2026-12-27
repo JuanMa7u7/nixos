@@ -8,7 +8,7 @@
   # NOTE: the `>>` appends run unprefixed on purpose: prefixing them with
   # $DRY_RUN_CMD would redirect the echoed text into the config on dry runs.
   home.activation.applyHostHyprCustom = lib.hm.dag.entryAfter [ "copyIllogicalImpulseConfigs" ] ''
-    $DRY_RUN_CMD mkdir -p "$HOME/.config/hypr/custom"
+    $DRY_RUN_CMD mkdir -p "$HOME/.config/hypr/custom" "$HOME/.config/hypr/custom/scripts"
     # legacy .conf fragments are not loaded by the Lua setup; drop leftovers
     $DRY_RUN_CMD rm -f "$HOME/.config/hypr/custom/monitors.conf" "$HOME/.config/hypr/custom/keybinds-extra.conf"
     cat ${./host/monitors.lua} >> "$HOME/.config/hypr/custom/general.lua"
@@ -27,6 +27,9 @@ hl.env("NVD_BACKEND", "direct")
 LUAEOF
     # execs.lua is fully owned (end-4 default is empty): overwrite, don't append
     $DRY_RUN_CMD cp -f ${./host/execs.lua} "$HOME/.config/hypr/custom/execs.lua"
-    $DRY_RUN_CMD chmod u+w "$HOME/.config/hypr/custom/general.lua" "$HOME/.config/hypr/custom/keybinds.lua" "$HOME/.config/hypr/custom/execs.lua"
+    # Display switcher for the replay service: full ownership of this path
+    # (end-4 ships nothing here), recreated from the tracked source each switch.
+    $DRY_RUN_CMD cp -f ${./switch-display.sh} "$HOME/.config/hypr/custom/scripts/switch-recording-display.sh"
+    $DRY_RUN_CMD chmod u+w "$HOME/.config/hypr/custom/general.lua" "$HOME/.config/hypr/custom/keybinds.lua" "$HOME/.config/hypr/custom/execs.lua" "$HOME/.config/hypr/custom/scripts/switch-recording-display.sh"
   '';
 }

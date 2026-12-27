@@ -207,4 +207,20 @@
       ];
     }
   ];
+
+  # gsr-kms-server needs cap_sys_admin for direct KMS capture, which is the
+  # path per-display recording (-w DP-2, -w DP-1, ...) uses. Without the
+  # capability gsr escalates through pkexec and asks for a password on every
+  # recorder start (observed on 2026-12-26, including at login). Nix store
+  # paths are read-only, so upstream's documented
+  # `setcap cap_sys_admin+ep <path>` cannot be applied to the package output;
+  # a security wrapper is the NixOS equivalent, and the gpu-screen-recorder
+  # wrapper script already prepends /run/wrappers/bin to PATH. Trade-off:
+  # anybody who can execute this wrapper runs it with that capability.
+  security.wrappers.gsr-kms-server = {
+    source = "${pkgs.gpu-screen-recorder}/bin/gsr-kms-server";
+    owner = "root";
+    group = "root";
+    capabilities = "cap_sys_admin+ep";
+  };
 }

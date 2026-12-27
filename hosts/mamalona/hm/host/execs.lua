@@ -17,6 +17,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("ktailctl")
     -- Steam, silent (programs.steam; mamalona-only)
     hl.exec_cmd("sleep 5 && steam -silent")
-    -- Start Instant Replay with this Hyprland session.
-    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY && systemctl --user restart gpu-screen-recorder-replay.service")
+    -- Start Instant Replay with this Hyprland session. The 10s delay lets the
+    -- session (monitors/DRM) settle before capture starts; it is a precaution,
+    -- not a proven fix — if the first attempt still fails, the service wrapper
+    -- and Restart=on-failure bring up a fresh one.
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY && sleep 10 && systemctl --user restart gpu-screen-recorder-replay.service")
 end)

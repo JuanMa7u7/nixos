@@ -13,7 +13,7 @@ See [Architecture](docs/ARCHITECTURE.md) for the module graph and host-specific 
 - Kitty settings managed through Home Manager, including a generated quickshell theme include.
 - Shared VS Code settings managed declaratively through Home Manager (`common/hm/confs/vscode/settings.json`), with extensions, keybindings, and snippets handled by VS Code Settings Sync.
 - Host-specific rebuild scripts, ThinkPad monitor helpers, and `mamalona` Windows VM tooling.
-- Mamalona native-Linux Instant Replay via GPU Screen Recorder (`SUPER + ALT + F10` saves the last minute).
+- Mamalona native-Linux Instant Replay via GPU Screen Recorder (`SUPER + ALT + F9` toggles the replay buffer, `SUPER + ALT + F10` saves the last minute, `SUPER + ALT + D` cycles the recorded display — `DP-2` by default).
 - A homelab-only server stack declaring AdGuard Home and Vaultwarden OCI containers.
 
 ## Supported machines
@@ -93,7 +93,7 @@ Run desktop rebuild scripts from the repository root and verify the target host 
 | `./hosts/mamalona/vm/win11-vm1-singlegpu/play-xbox.sh` | `mamalona` | Stops desktop/audio processes, unbinds NVIDIA, loads VFIO, starts Windows VM | Uses multiple `sudo` commands | High-impact hardware/session operation; never use for validation. |
 | `./hosts/mamalona/vm/win11-vm1-singlegpu/scripts/attach-multimedia.sh` | `mamalona` VM | Attaches USB devices to the Windows VM via `virsh` | Script does not call `sudo` | Requires libvirt access and changes VM device state. |
 | `common/hm/scripts/record.sh` | Desktop user session | Recording helper deployed over the upstream Illogical Impulse script | User session | Handles recording flags and writes video files; deployed through Home Manager activation. |
-| `hosts/mamalona/hm/default.nix` GPU Screen Recorder service | `mamalona` normal Hyprland session | Maintains a 60-second replay buffer with desktop audio | User session | `SUPER + ALT + F10` saves a clip to `~/Videos/Clips`; first use may prompt for Wayland screen-capture permission. Does not run in the Windows VFIO profile. |
+| `hosts/mamalona/hm/default.nix` GPU Screen Recorder service | `mamalona` normal Hyprland session | Maintains a 60-second replay buffer with desktop audio and the microphone mixed into one audio track | User session | Records `DP-2` by default via direct KMS capture; `SUPER + ALT + F9` stops/starts the buffer, `SUPER + ALT + F10` saves a clip to `~/Videos/Clips` via `gsr-cli`/IPC (a desktop notification confirms each successful save), `SUPER + ALT + D` cycles the recorded display (restarts the service, discarding the current buffer). Audio comes from `default_output|default_input` (mic muting via `SUPER + ALT + M` mixes in silence). `SUPER + ALT + F11`/`F12` are upstream notification-demo binds, not recorder binds. The service wrapper exits when the capture stream dies so systemd restarts it instead of recording a frozen frame. KMS capture needs the `gsr-kms-server` capability wrapper from `hosts/mamalona/configuration.nix`. Does not run in the Windows VFIO profile. |
 
 Both rebuild scripts require the repository root as the working directory, have fixed host targets, and do not verify the current hostname or change directories. They lack fail-fast handling, so inspect the `nixos-rebuild` output and do not rely on the final script status alone. There is no homelab rebuild script.
 
