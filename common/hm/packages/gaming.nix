@@ -28,7 +28,12 @@ let
     lsfg-vk-ui
     umu-launcher
     moonlight-qt
-    sunshine
+    # CUDA-enabled so NVENC hardware encoding works. The default nixpkgs
+    # build compiles CUDA out (nixpkgs#559144) and cannot load
+    # libcuda/libnvidia-encode, silently falling back to software libx264 —
+    # which saturates the CPU during game streaming and starves audio
+    # threads (crackling on the client).
+    (sunshine.override { cudaSupport = true; })
   ];
   edgePkgs = with pkgs-edge; [
   ];
