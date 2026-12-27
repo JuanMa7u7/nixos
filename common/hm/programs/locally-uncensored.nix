@@ -2,11 +2,11 @@
 
 let
   pname = "locally-uncensored";
-  version = "3.0.7";
+  version = "3.1.9";
 
   src = pkgs.fetchurl {
     url = "https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v${version}/Locally.Uncensored_${version}_amd64.AppImage";
-    hash = "sha256:05d69afef4eb370e39ad6e5d3a2e1406402be913825e5fa4219b2a33f6f5fcd3";
+    hash = "sha256:a2bcd84802ab2cad230d3a5740db27d5ee911b2e563c39bf8c0e69f5de59419a";
   };
 
   icon = pkgs.fetchurl {

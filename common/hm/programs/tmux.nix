@@ -15,12 +15,12 @@ let
   #
   tmux-super-fingers = pkgs.tmuxPlugins.mkTmuxPlugin {
     pluginName = "tmux-super-fingers";
-    version = "unstable-2023-01-06";
+    version = "unstable-2026-09-07";
     src = pkgs.fetchFromGitHub {
       owner = "artemave";
       repo = "tmux_super_fingers";
-      rev = "2c12044984124e74e21a5a87d00f844083e4bdf7";
-      sha256 = "sha256-cPZCV8xk9QpU49/7H8iGhQYK6JwWjviL29eWabuqruc=";
+      rev = "12f10f4b9e7e5a3c48931b8876aab43e1cddc346";
+      sha256 = "sha256-oLq5sgl9iWvXBqMGhIZRmfPcuofMTSqF9BK0fcbZ7SQ=";
     };
   };
   usr = config.home.username;

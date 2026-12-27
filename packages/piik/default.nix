@@ -12,16 +12,16 @@
 
 let
   pname = "piik";
-  version = "2.3.0";
+  version = "3.2.1";
 
   src = fetchurl {
     url = "https://github.com/TNTcraftHIM/Piik/releases/download/v${version}/piik-app-linux-amd64.zip";
-    hash = "sha256:fd54de62ba4bb35f8e3f1c02029f4805886a488c830247bf9668eb823cf87fd5";
+    hash = "sha256:94cfe668a20c34620538b78673345b1883f3ac6f08ad4982693e8e80a968e2db";
   };
 
   icon = fetchurl {
-    url = "https://github.com/TNTcraftHIM/Piik/raw/main/docs/assets/brand-mark.svg";
-    hash = "sha256:9a7ea5f01a90d77fa09927d622fb406c4d24a1eaf6dcff588715f2a7cef224fb";
+    url = "https://github.com/TNTcraftHIM/Piik/raw/main/src/client/ui/brand-mark.svg";
+    hash = "sha256:b37f4909217c0954b074fa42008f6fd974a1bf4109aa9343a7f8fc483225afc2";
   };
 
   gstreamerPlugins = with gst_all_1; [

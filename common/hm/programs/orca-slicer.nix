@@ -4,11 +4,11 @@ let
   # The Nixpkgs source build can statically link a second libstdc++, causing
   # `free(): invalid size` when the Bambu networking plugin loads.
   pname = "orca-slicer";
-  version = "2.5.0-beta";
+  version = "2.5.5";
 
   src = pkgs.fetchurl {
     url = "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v${version}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V${version}.AppImage";
-    hash = "sha256:15b0e9f9d577bc7a84cfef4f1ecc6e16ef75bc253e500d772fcaa66f4c25b97e";
+    hash = "sha256:9b54233d2d9bea7f670a5a80db4b4c27c8368e9f07950832caf476ea811586d6";
   };
 
   icon = pkgs.fetchurl {

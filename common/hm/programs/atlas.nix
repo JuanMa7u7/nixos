@@ -2,12 +2,12 @@
 
 let
   pname = "atlas";
-  version = "0.1.10";
+  version = "0.3.4";
 
   # Keep the version, release URL, and fixed hash in sync when updating this AppImage.
   src = pkgs.fetchurl {
     url = "https://github.com/neondeex/atlas-filemanager/releases/download/v${version}/Atlas-${version}-x86_64.AppImage";
-    hash = "sha256-/7e4ZuHlTwAbKfDGKeXYjqRFUPGxzGv9cN7Rc4iZflE=";
+    hash = "sha256:42b4e350767cb93ac3fc3d58b947f30fc235641e9671b59692ed2e80c5ae24ba";
   };
 
   # Placeholder folder icon for now. The AppImage itself ships

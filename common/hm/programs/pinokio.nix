@@ -2,11 +2,11 @@
 
 let
   pname = "pinokio";
-  version = "8.2.0";
+  version = "8.4.1";
 
   src = pkgs.fetchurl {
     url = "https://github.com/pinokiocomputer/pinokio/releases/download/v${version}/Pinokio-${version}.AppImage";
-    hash = "sha256:1060053973697544b23d8dcb55068cafdaa9f8c84f16e07677efa4f4597e9586";
+    hash = "sha256:562648695f3a37eaa0a3bfab4560bacd761bcc0516a672f6c2a17e37fd4f6b4b";
   };
 
   icon = pkgs.fetchurl {

@@ -2,16 +2,39 @@
 
 let
   pname = "quiver-launcher";
-  version = "3.5.1";
+  version = "4.4.1";
 
-  src = pkgs.fetchurl {
-    url = "https://github.com/tgeorgiadis/quiver-launcher/releases/download/v${version}/QuiverLauncher-linux-x64.AppImage";
-    hash = "sha256:a8cd5398b6dae924bcec09ece1781c03cbfd73298675476f26fc1c072d3c629b";
+  # Upstream moved the repo to the QuiverLauncher org and renamed the asset
+  # to QuiverLauncher_<version>_amd64.AppImage.
+  appImage = pkgs.fetchurl {
+    url = "https://github.com/QuiverLauncher/quiver-launcher/releases/download/v${version}/QuiverLauncher_${version}_amd64.AppImage";
+    hash = "sha256:0b80d7f3b3ff894714b6a9349d86fadb5aaab0755c8365745d94f692552a11e3";
   };
+
+  # All 4.x AppImages embed a DWARFS filesystem payload, which nixpkgs'
+  # appimageTools (unsquashfs) cannot extract. Extract the payload with
+  # dwarfs and repack the unmodified ELF stub plus a squashfs payload so
+  # wrapType2 can process it. The ELF stub is never executed: wrapType2
+  # extracts the image at build time and runs the inner binary via FHS.
+  src = pkgs.runCommand "${pname}-${version}-appimage" {
+    nativeBuildInputs = [ pkgs.binutils pkgs.dwarfs pkgs.squashfsTools ];
+  } ''
+    offset=$(readelf -h ${appImage} | awk '
+      /Start of section headers/  { e_shoff = $5 }
+      /Size of section headers/   { e_shentsize = $5 }
+      /Number of section headers/ { e_shnum = $5 }
+      END { print e_shoff + e_shentsize * e_shnum }')
+    tail -c +$((offset + 1)) ${appImage} > payload.dwarfs
+    mkdir root
+    dwarfsextract -i payload.dwarfs -o root --skip-devices --skip-specials
+    mksquashfs root payload.squashfs -comp zstd -noappend -quiet
+    head -c "$offset" ${appImage} > "$out"
+    cat payload.squashfs >> "$out"
+  '';
 
   icon = pkgs.fetchurl {
     url = "https://quiverlauncher.com/quiver-icon-96.png";
-    hash = "sha256:0l0mrpcncxaj6h9m9libgl6s6zjk4nzkigx4rbybd46q798plbq2";
+    hash = "sha256-4qHu43cwIAVoIr2VJRjRJlq5tzWnBM4421KQ53GaHIQ=";
   };
 
   quiverLauncher = pkgs.appimageTools.wrapType2 {

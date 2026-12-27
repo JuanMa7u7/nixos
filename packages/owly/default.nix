@@ -9,11 +9,11 @@
 
 let
   pname = "owly";
-  version = "0.4.3";
+  version = "0.5.0";
 
   src = fetchurl {
     url = "https://github.com/t4t5/owly/releases/download/v${version}/omdrop-owl-${version}-x86_64.tar.gz";
-    hash = "sha256:5a26a0ef5b59c27d34215c61426e8222f33b514b906063dfe175b8ce2c83aebc";
+    hash = "sha256:b2c36ab58ef9fe000c5b5a2d34e2a21d53ebd2883bb07f044446dd13254ae249";
   };
 in
 stdenv.mkDerivation {

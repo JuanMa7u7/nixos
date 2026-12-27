@@ -2,15 +2,17 @@
 
 let
   pname = "xodus-nexus";
-  version = "0.4.1";
+  version = "0.6.4";
 
+  # Upstream renamed the repo to nexus-launcher and changed the release scheme:
+  # tags are now native-vX.Y.Z and the AppImage is Nexus-x86_64.AppImage.
   src = pkgs.fetchurl {
-    url = "https://github.com/domsvoboda/xodus-nexus/releases/download/v${version}/Xodus-Nexus-${version}-x86_64.AppImage";
-    hash = "sha256:3ba5cce6a3d84bec3d7b2286cf878886f0b8dd3a6aea7635abe376a0237dbd4d";
+    url = "https://github.com/domsvoboda/nexus-launcher/releases/download/native-v${version}/Nexus-x86_64.AppImage";
+    hash = "sha256:6e9b3ac063951e2a81dc6a2852d78288487b5383f5d50b3a610e99bf05f106eb";
   };
 
   icon = pkgs.fetchurl {
-    url = "https://github.com/domsvoboda/xodus-nexus/raw/main/assets/icon.png";
+    url = "https://github.com/domsvoboda/nexus-launcher/raw/main/assets/icon.png";
     hash = "sha256:4a704edafef74b5f4fdcf1d27647e54bd8045874e57b01b592b3b3ffc6dfae34";
   };
 
@@ -133,7 +135,7 @@ let
 
     meta = with lib; {
       description = "Open-source Xbox-inspired desktop launcher for Xodus on Linux";
-      homepage = "https://github.com/domsvoboda/xodus-nexus";
+      homepage = "https://github.com/domsvoboda/nexus-launcher";
       license = licenses.mit;
       sourceProvenance = with sourceTypes; [ binaryNativeCode ];
       platforms = [ "x86_64-linux" ];

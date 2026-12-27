@@ -2,11 +2,11 @@
 
 let
   pname = "filee";
-  version = "2.0.0";
+  version = "2.8.0";
 
   archive = pkgs.fetchurl {
     url = "https://github.com/KnifeLemon/Filee/releases/download/v${version}/Filee-${version}-linux-x64.tar.gz";
-    hash = "sha256:e34a6f9464fac3af74dd646af54d7a75cffacb064fbe11d98701a874e68a170a";
+    hash = "sha256:9dd25a7445410beafb3291fba0f78d6dbe6a2928bb8ad8e5896aef557c83861c";
   };
 
   src = pkgs.runCommand "${pname}-${version}-unpacked" {

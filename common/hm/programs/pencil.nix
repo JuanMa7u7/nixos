@@ -2,12 +2,12 @@
 
 let
   pname = "pencil";
-  version = "1.2.21";
+  version = "2.0.6";
 
   # Keep the version, release URL, and fixed hash in sync when updating this AppImage.
   src = pkgs.fetchurl {
-    url = "https://github.com/highagency/pen-desktop-releases/releases/download/v1.2.21/Pen-1.2.21-linux-x86_64.AppImage";
-    hash = "sha256-CdRsvJiafAR+WBsRV/NFlMQt2tN6xnFEnRK1/ZjNY1M=";
+    url = "https://github.com/highagency/pen-desktop-releases/releases/download/v${version}/Pen-${version}-linux-x86_64.AppImage";
+    hash = "sha256-Cxa1fX/Rn3if8gwLo8X+bSHklxk5h3pWh0zjnRLaf+M=";
   };
 
   appimageContents = pkgs.appimageTools.extractType2 {

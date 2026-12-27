@@ -2,11 +2,11 @@
 
 let
   pname = "motrix";
-  version = "2.4.1";
+  version = "2.7.2";
 
   src = pkgs.fetchurl {
     url = "https://github.com/agalwood/Motrix/releases/download/v${version}/Motrix-${version}-x86_64.AppImage";
-    hash = "sha256-dnh0x2SoznosmhXWp6bjY9YqIjK/Qz02pv7bOiR5I7o=";
+    hash = "sha256-/2Gdk9mEBDQ4/E9lfijC/k+6D2JXK7uX64mhd6Sj2AI=";
   };
 
   icon = pkgs.fetchurl {

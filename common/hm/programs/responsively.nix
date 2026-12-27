@@ -2,11 +2,11 @@
 
 let
   pname = "responsively";
-  version = "1.18.0";
+  version = "2.0.1";
 
   src = pkgs.fetchurl {
     url = "https://github.com/responsively-org/responsively-app-releases/releases/download/v${version}/ResponsivelyApp-${version}.AppImage";
-    hash = "sha256-FxGlt9Ame63pwEp+6x2WLOlRVITb/QVKhr/34mKCO6c=";
+    hash = "sha256-pH2oPQ7Afdv0nhKp/Vwsu4s2XqawDiclZfdvgOgVH1A=";
   };
 
   icon = pkgs.fetchurl {

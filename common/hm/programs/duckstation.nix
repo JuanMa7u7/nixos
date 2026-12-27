@@ -2,11 +2,13 @@
 
 let
   pname = "duckstation";
-  version = "0.1-11295";
+  # Linux AppImages are only published on the rolling "latest" tag;
+  # versioned tags carry Windows/macOS assets only.
+  version = "latest";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/stenzek/duckstation/releases/download/v${version}/DuckStation-x64.AppImage";
-    hash = "sha256:b35fc76bb3cace5278aff1993593eed3cef21c960c33a5d95aee5251126e87e1";
+    url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage";
+    hash = "sha256:c9907a1461f53128ac6e13d81253fd9c2a4b1996b7905d4583d375b2ac258afa";
   };
 
   icon = pkgs.fetchurl {

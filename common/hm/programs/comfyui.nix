@@ -2,11 +2,11 @@
 
 let
   pname = "comfyui";
-  version = "1.1.7";
+  version = "1.4.0";
 
   src = pkgs.fetchurl {
     url = "https://dl.todesktop.com/241130tqe9q3y/versions/${version}/linux/appimage";
-    hash = "sha256-hfymSmZ2TERdM1xMJbbkS3gaZ1oAr5rpW46wJoOaQGI=";
+    hash = "sha256-moEQKkuLEH+oyzWE8ge2KtvWCjhfN9dRxWGUQRmAm2g=";
   };
 
   icon = pkgs.fetchurl {

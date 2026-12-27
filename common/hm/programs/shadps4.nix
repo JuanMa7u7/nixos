@@ -2,11 +2,13 @@
 
 let
   pname = "shadps4";
-  version = "224";
+  version = "2026-12-26-3bf20a1";
 
+  # Upstream replaced numbered vNNN releases with date+commit prerelease tags;
+  # both the tag and the asset name embed that scheme, so the URL is hardcoded.
   src = pkgs.fetchzip {
-    url = "https://github.com/shadps4-emu/shadps4-qtlauncher/releases/download/v${version}/shadPS4QtLauncher-linux-qt-v224.zip";
-    hash = "sha256-/h/ZPZ2c1WehizJWY719r8OXhZk0UO9/hr6fxtiK7mo=";
+    url = "https://github.com/shadps4-emu/shadps4-qtlauncher/releases/download/shadPS4QtLauncher-2026-12-26-3bf20a1c80e8d8aa582479c2c0318ffc4abe5c91/shadPS4QtLauncher-linux-qt-2026-12-26-3bf20a1.zip";
+    hash = "sha256-h1ur4ll+Yqy2FlhFWzD4SJbAEPRtJ953MgA1hFjKwdA=";
   };
 
   appimageFile = "${src}/shadPS4QtLauncher-qt.AppImage";

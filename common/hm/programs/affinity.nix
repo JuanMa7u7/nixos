@@ -2,11 +2,11 @@
 
 let
   pname = "affinity";
-  version = "3";
+  version = "3.3.3-7";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/ryzendew/Linux-Affinity-Installer/releases/download/Affinity-wine-10.10-Appimage/Affinity-3-x86_64.AppImage";
-    hash = "sha256-h+XgxKy7n9oBL+6rmsf36DAc4ok+EwJE3KN/6jUMVbY=";
+    url = "https://github.com/ryzendew/Linux-Affinity-Installer/releases/download/${version}/Affinity-${version}-x86_64.AppImage";
+    hash = "sha256-oe7nRdosSKqCoVSI56d8eJ58pJ2slThzVygpYvJXRUE=";
   };
 
   runtimeLibs = with pkgs; [

@@ -2,11 +2,11 @@
 
 let
   pname = "anydesk";
-  version = "8.1.0";
+  version = "8.1.1";
 
   src = pkgs.fetchurl {
     url = "https://download.anydesk.com/linux/anydesk-${version}-amd64.tar.gz";
-    hash = "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=";
+    hash = "sha256-fYucXuNGRlf99aXJK7PXsbRVNktouLvCpQ+67hmxEsE=";
   };
 
   pkgsPatchelf = import inputs.nixpkgs-patchelf {
