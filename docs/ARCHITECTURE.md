@@ -94,7 +94,9 @@ Kitty is configured through `common/hm/programs/kitty.nix`. Its `include` points
 
 Starship's program and prompt configuration are owned by Illogical Impulse through `programs.illogical-impulse.dotfiles.starship`; there is no separate repository Starship module.
 
-Other desktop integrations include system-level Hyprland portals and greetd, shared PipeWire/WirePlumber, the host-specific `mamalona` NVIDIA/VFIO configuration, and Home Manager services in `common/hm/services/` (BluCast, sc0710 audio, keyring). Changes to any of these should be reviewed alongside related desktop behavior.
+Other desktop integrations include system-level Hyprland portals and greetd, shared PipeWire/WirePlumber, the host-specific `mamalona` NVIDIA/VFIO configuration, and Home Manager services in `common/hm/services/` (BluCast, sc0710 audio, keyring, device-notify). Changes to any of these should be reviewed alongside related desktop behavior.
+
+`device-notify.nix` runs a user service that reports USB (udev `usb_device` add/remove), Bluetooth (`bluetoothctl --monitor` Connected changes), and audio-output sink (pactl `new`/`remove`, excluding `bluez_*`, `alsa_output.usb-*`, and `auto_*` to avoid duplicate notifications) events via `notify-send`. Its streaming `sed` must stay unbuffered (`-u`) and must not use `tr`: GNU tr block-buffers on a pipe with an endless upstream.
 
 The keyring setup is split across `common/system/keyring.nix` and `common/hm/services/keyring.nix`. The HM user service creates an empty, passwordless default collection only when no collection exists; an existing collection, including a locked one, is left untouched. This addresses the current greetd/PAM session behavior for applications using Secret Service.
 
