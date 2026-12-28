@@ -47,6 +47,23 @@
         Experimental = true;
         FastConnectable = true;
         JustWorksRepairing = "always";
+        # LE bonds with Xbox controllers stay incomplete without host privacy:
+        # the controller later rejects encryption and reconnects fail with
+        # "Authentication Failure". See xpadneo docs/TROUBLESHOOTING.md
+        # ("Controller Keeps Blinking After Pairing") and
+        # ValveSoftware/SteamOS#3058. Requires removing the old bond and
+        # re-pairing the controller after this option is activated.
+        Privacy = "device";
+      };
+      # Xbox Series controllers (LE) run at 100 Hz internally but do not
+      # negotiate connection parameters properly; these are xpadneo's
+      # recommended values (docs/TROUBLESHOOTING.md, "High Latency or Lost
+      # Button Events with Bluetooth LE"). Applies to all LE devices.
+      LE = {
+        MinConnectionInterval = 7;
+        MaxConnectionInterval = 9;
+        ConnectionLatency = 0;
+        ConnectionSupervisionTimeout = 200;
       };
       Policy.AutoEnable = true;
     };
