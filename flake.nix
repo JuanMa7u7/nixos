@@ -78,6 +78,53 @@
                     "nodejs-slim-22.12.0"
                   ];
                 };
+
+                # Pinned nixpkgs still ships protontricks 1.15.0, which dies
+                # with FileNotFoundError on Steam's sharded appinfo cache.
+                # Steam's appinfo v42 format replaced the single
+                # appcache/appinfo.vdf with appcache/appinfo/appinfo_XX.vdf and
+                # then deleted the original, so it never comes back on its own.
+                # Upstream fixed this in protontricks 1.15.1; delete this
+                # overlay once the pinned nixpkgs provides >= 1.15.1.
+                nixpkgs.overlays = [
+                  (final: prev:
+                    let
+                      protonSteamRun =
+                        (final.steam.override {
+                          extraLibraries =
+                            p: with p; [
+                              # Fixes installing vcrun2022
+                              # https://github.com/Matoking/protontricks/issues/461
+                              freetype
+                            ];
+                        }).run-free;
+                    in
+                    {
+                      protontricks = prev.protontricks.overrideAttrs (old: {
+                        version = "1.15.2";
+                        src = final.fetchFromGitHub {
+                          owner = "Matoking";
+                          repo = "protontricks";
+                          tag = "1.15.2";
+                          hash =
+                            "sha256-2QGNnKXQtcbW1/WBrfdHBGn8+mjNUem9EePzNo29MMo=";
+                        };
+
+                        # nixpkgs' own patch set for 1.15.2, vendored from
+                        # NixOS/nixpkgs@89b4425d. The pinned revision only
+                        # carries the 1.15.0 variants, which no longer apply.
+                        patches = [
+                          (final.replaceVars ./patches/protontricks-steam-run.patch {
+                            steamRun = final.lib.getExe protonSteamRun;
+                            bash = final.writeShellScript "steam-run-bash" ''
+                              exec ${final.lib.getExe protonSteamRun} bash "$@"
+                            '';
+                          })
+                          ./patches/protontricks-revert-vendored-vdf.patch
+                        ];
+                      });
+                    })
+                ];
               }
               ./common/default.nix
               ./hosts/${hostName}/hardware-configuration.nix
